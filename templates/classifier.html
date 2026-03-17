@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍲 Food Classifier | NutriTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='classifier.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1>🍲 NutriTrack</h1>
+    <a href="/" class="btn-secondary"><i class="fa-solid fa-house"></i> Home</a>
+  </nav>
+
+  <!-- Floating Icons for Aesthetic -->
+  <div class="floating-foods">
+    <span>🍎</span>
+    <span>🍌</span>
+    <span>🍇</span>
+    <span>🍉</span>
+    <span>🍔</span>
+    <span>🍕</span>
+    <span>🥗</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <section class="classifier-section">
+      <h2 class="page-title"><i class="fa-solid fa-bowl-food"></i> Food Classifier</h2>
+      <p class="subtitle">Upload a food image and get instant predictions with nutrition info.</p>
+
+      <div class="card glass">
+        <div class="upload-box">
+          <input type="file" id="fileInput" accept="image/*" class="file-input">
+
+          <div class="portion-meal">
+            <input type="number" id="gramsInput" placeholder="Enter grams (e.g., 100)" min="1" value="100">
+            <select id="mealType">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snack">Snack</option>
+            </select>
+          </div>
+
+          <button class="btn predict-btn" onclick="predict()">
+            <i class="fa-solid fa-bowl-food"></i> Predict
+          </button>
+        </div>
+
+       <div class="preview fade-in">
+  <img id="previewImg" src="{{ url_for('static', filename='assets/preview.png') }}" alt="Preview">
+</div>
+
+        <div id="result" class="result-box fade-in"></div>
+        <div id="trackerResult" class="result-box fade-in"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

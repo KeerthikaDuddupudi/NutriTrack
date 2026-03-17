@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍲 NutriTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🍲 NutriTrack</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#bmi">BMI</a>
+      <a href="#tracker">Tracker</a>
+      <a href="#classifier">Classifier</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="section hero">
+    <div class="content">
+      <h1>Welcome to <span>NutriTrack</span>!</h1>
+      <p>Your all-in-one solution for food classification, BMI calculation, and daily calorie tracking.</p>
+      <a href="/classifier" class="btn"><i class="fa-solid fa-camera"></i> Try Food Classifier</a>
+    </div>
+  </section>
+
+  <!-- BMI Section -->
+  <section id="bmi" class="section bmi">
+    <div class="content">
+      <h2><i class="fa-solid fa-weight-scale"></i> BMI & Daily Calories</h2>
+      <form id="bmiForm" class="form-box">
+        <input type="number" id="age" placeholder="Age" required>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <input type="number" id="height" placeholder="Height (cm)" required>
+        <input type="number" id="weight" placeholder="Weight (kg)" required>
+        <button type="submit" class="btn"><i class="fa-solid fa-calculator"></i> Calculate</button>
+      </form>
+      <div id="bmiResult" class="result-box"></div>
+    </div>
+  </section>
+
+  <!-- Calorie Tracker Section -->
+  <section id="tracker" class="section tracker">
+  <div class="tracker-overlay"></div>
+
+  <div class="content animated">
+    <h2><i class="fa-solid fa-fire-flame-curved"></i> Daily Calorie Tracker</h2>
+    <p class="sub-text">Track your daily calorie intake and visualize your fitness journey effortlessly.</p>
+    
+    <div id="trackerResult" class="result-box">
+      <p>Start logging your meals to see your calorie summary here 🍎</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Classifier Section -->
+  <!-- <section id="classifier" class="section classifier">
+    <div class="content">
+      <h2><i class="fa-solid fa-bowl-food"></i> Food Classifier</h2>
+      <p>Upload a food image to get predictions with nutrition details.</p>
+      <a href="/classifier" class="btn"><i class="fa-solid fa-camera"></i> Go to Classifier</a>
+    </div>
+  </section> -->
+
+  <script src="{{ url_for('static', filename='home.js') }}"></script>
+</body>
+</html>
